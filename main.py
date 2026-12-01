@@ -25,6 +25,9 @@ def main() -> int:
     if not text or not text.strip():
         print("entry.txt is empty or only whitespace", file=sys.stderr)
         return 1
+    if text != text.strip():
+        print("entry.txt must not have leading or trailing whitespace", file=sys.stderr)
+        return 1
     if len(text) > MAX_CHARS:
         print(f"entry.txt is {len(text)} chars, over the {MAX_CHARS} limit",
               file=sys.stderr)
